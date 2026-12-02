@@ -133,7 +133,7 @@ static int Linking (LLVMTypeMachine m) {
     snprintf(outname, maxn, "%s.wasm", MacF);
     // printf("WASM linking %s - > %s\n", MacF, outname);
     restore_files (outname);
-    snprintf (cmd, max, "wasm-ld-10 --no-entry --import-memory --lto-O3 --gc-sections"
+    snprintf (cmd, max, "wasm-ld --no-entry --import-memory --lto-O3 --gc-sections"
               " --allow-undefined-file=symbols.txt %s -o %s -L. -lWASM", MacF, outname);
     if (Exec(cmd)) {
       return 1;
